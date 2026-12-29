@@ -1,0 +1,6 @@
+cradle:
+  cabal:
+    - path: "src"
+      component: "lib:cryptic"
+    - path: "test"
+      component: "cryptic:test:test"

@@ -1,0 +1,19 @@
+<block> ::= <stmt> | <stmt> ';' <block>
+
+<stmt>  ::= <ident> '=' <expr> | 'while' <expr> <body>
+
+<body>  ::= '{' <block> '}'
+
+<expr>  ::= <term> <expr'>
+
+<expr'> ::= '+' <term> <expr'> | ϵ
+
+<term>  ::= <atom> <term'>
+
+<term'> ::= '*' <atom> <term'> | ϵ
+
+<atom>  ::= <nat> | <ident> | '(' <expr> ')'
+
+<nat>   ::= [0-9]+ | '-' [0-9]+
+
+<ident> ::= [a-zA-Z][a-zA-Z0-9]*

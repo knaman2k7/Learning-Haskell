@@ -1,6 +1,7 @@
 import Data.Map (Map)
 import qualified Data.Map as Map
 import Control.Monad (ap, guard)
+import Control.Monad.State (State, get, put, runState)
 import GHC.IO.Device (IODevice(dup))
 import Data.Time.Format.ISO8601 (yearFormat)
 import Control.Monad (forM_, forM)
@@ -99,11 +100,44 @@ expandBush b = do
     Fork (Leaf x) (Leaf (x*2))
     
 
-printLine :: [String] -> IO ()
-printLine xs = forM_ xs putStr
+greet :: IO ()
+greet = print "Hello There"
+
+ageGroup :: Int -> IO ()
+ageGroup age
+  | age < 25 = putStrLn "You are young"
+  | age < 55 = putStrLn "You are weathered"
+  | otherwise = putStrLn "You've been around a while"
+
+converse :: IO ()
+converse = do
+  greet
+  putStrLn "How old are you?"
+  age <- readLn
+  ageGroup age
+
 
 announce :: [Int] -> IO ()
-announce xs = forM_ xs (\x -> putStrLn ( "Number: " ++ show x))
+announce vals = forM_ vals (\n -> print ("Number: " ++ show n))
+
+
+increase :: State Int ()
+increase = do
+  x <- get
+  put (x + 5)
+
+
+adjust :: State Int Int
+adjust = do
+  x <- get
+  put (x+2)
+  return (x*3)
+
+
+
+
+
+
 
 main :: IO ()
-main = announce []
+main = forM_ ["hello","abc","world"] putStrLn
